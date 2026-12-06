@@ -18,7 +18,15 @@ LINE = (
 )
 
 
+def validate(line):
+    """Fail loudly if the prediction line breaks the bounty gate."""
+    n = len(line)
+    if not 1 <= n <= 200:
+        raise ValueError(f"prediction line is {n} chars, must be 1-200")
+
+
 def main():
+    validate(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "."
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
